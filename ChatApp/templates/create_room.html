@@ -2,25 +2,38 @@
 {% block title %}Create Room{% endblock %}
 {% block content %}
   <div class="container">
-    <div class="row">
-      <div class="col-md-6 offset-md-3">
-        <div class="card mt-5">
-          <div class="card-header">
-            <h2 class="text-center">Create a Room</h2>
+    <div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+      <div class="col-md-6 col-lg-5">
+        <div class="text-center mb-4">
+          <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3); margin-bottom: 16px;">
+            <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
           </div>
-          <div class="card-body">
+          <h2 style="color: white; font-weight: 700; font-size: 28px; text-shadow: 0 2px 10px rgba(0,0,0,0.2);">Create New Room</h2>
+          <p style="color: rgba(255,255,255,0.9); font-size: 15px;">Start a new conversation space</p>
+        </div>
+        
+        <div class="card">
+          <div class="card-body" style="padding: 32px;">
             <form method="post">
               {% csrf_token %}
               {{ form.as_p }}
-              <button type="submit" class="btn btn-primary btn-block">Create</button>
+              <button type="submit" class="btn btn-primary btn-block mt-3">Create Room</button>
             </form>
           </div>
         </div>
 
         {% if room_created %}
-        <div class="alert alert-success mt-3">
-          <p>Room created successfully!</p>
-          <a href="{% url 'rooms' %}" class="btn btn-secondary">Go back to rooms</a>
+        <div class="alert alert-success mt-4" style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-right: 10px;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <strong>Room created successfully!</strong>
+          </div>
+          <a href="{% url 'rooms' %}" class="btn btn-secondary" style="margin-left: 10px; padding: 8px 16px; font-size: 13px;">Back to Rooms</a>
         </div>
         {% endif %}
       </div>
